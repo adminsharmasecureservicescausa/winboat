@@ -1,23 +1,7 @@
 name: Build WinBoat
 permissions:
     contents: write
-on:
-    push:
-        branches:
-            - main
-        tags:
-            - "v*"
-    workflow_dispatch:
-        inputs:
-            build_type:
-                description: "Build type"
-                required: true
-                default: "all"
-                type: choice
-                options:
-                    - all
-                    - linux-only
-                    - guest-server-only
+on: workflow_dispatch
 jobs:
     build:
         runs-on: ubuntu-22.04
